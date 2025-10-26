@@ -1,0 +1,28 @@
+{
+  "name": "personal-portfolio",
+  "version": "1.0.0",
+  "description": "个人介绍网页 - 项目经理黄十一的个人简历网站",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 start_server.py",
+    "start": "python3 start_server.py",
+    "serve": "python3 start_server.py"
+  },
+  "keywords": [
+    "portfolio",
+    "resume",
+    "personal",
+    "website",
+    "static"
+  ],
+  "author": "黄十一",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/personal-portfolio.git"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

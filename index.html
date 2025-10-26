@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄十一 - 项目经理</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --background-color: #f5f7fa;
+            --text-color: #333;
+            --light-gray: #ecf0f1;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            opacity: 0.9;
+            z-index: -1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        
+        .contact-item i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: white;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--secondary-color);
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .intro {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--light-gray);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            top: 15px;
+            background-color: white;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        /* 圆点旁的时间显示 */
+        .timeline-item::before {
+            content: attr(data-date);
+            position: absolute;
+            top: 15px;
+            width: auto;
+            height: 20px;
+            line-height: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            background-color: white;
+            padding: 0 10px;
+            border-radius: 15px;
+            border: 1px solid var(--light-gray);
+            white-space: nowrap;
+            z-index: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .left::before {
+            right: -160px;
+        }
+        
+        .right::before {
+            left: -160px;
+        }
+        
+        /* 隐藏原有的时间显示 */
+        .timeline-date {
+            display: none;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-subtitle {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-date {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .timeline-list {
+            padding-left: 20px;
+        }
+        
+        .timeline-list li {
+            margin-bottom: 8px;
+        }
+        
+        /* 工作经历优化样式 - 左滑/右滑效果 */
+        .timeline-content {
+            position: relative;
+            overflow: visible;
+        }
+        
+        .timeline-details {
+            position: absolute;
+            top: 0;
+            width: 320px;
+            background-color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            z-index: 2;
+            transition: all 0.5s ease;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            height: 100%;
+        }
+        
+        /* 左侧项目 - 向右滑出 */
+        .left .timeline-details {
+            left: -340px;
+            transform: translateX(-100%);
+        }
+        
+        /* 右侧项目 - 向左滑出 */
+        .right .timeline-details {
+            right: -340px;
+            transform: translateX(100%);
+        }
+        
+        .timeline-content:hover .timeline-details {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .timeline-short {
+            margin-bottom: 10px;
+        }
+        
+        /* 箭头图标提示 - 浅蓝色 */
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #64b5f6;
+            opacity: 0.8;
+            z-index: 5;
+            animation: slideRight 1.5s infinite;
+        }
+        
+        /* 德科信息经历 - 向左箭头，位置在左边 */
+        .left .timeline-content::after {
+            content: '<';
+            left: 10px;
+            animation-name: slideLeft;
+        }
+        
+        /* 金山办公经历 - 向右箭头，位置在右边 */
+        .right .timeline-content::after {
+            content: '>';
+            right: 10px;
+            animation-name: slideRight;
+        }
+        
+        @keyframes slideRight {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(5px); }
+        }
+        
+        @keyframes slideLeft {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(-5px); }
+        }
+        
+        /* 公司项目板块样式 */
+        .company-project-section {
+            margin-bottom: 60px;
+            padding: 30px;
+            background-color: rgba(249, 250, 251, 0.7);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .company-project-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .company-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .company-title::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* 项目卡片容器 */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        /* 三列并排的卡片容器 */
+        .card-container-row {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px; /* 减小间距以便在更窄的屏幕上也能显示三列 */
+        }
+        
+        /* 响应式调整 - 增加断点宽度，确保更多桌面设备显示三列 */
+        @media (max-width: 1400px) {
+            .card-container-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 1100px) {
+            .card-container-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .card-container-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 项目卡片样式 */
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            transition: all 0.3s ease;
+            transform: translateY(5px);
+        }
+        
+        /* 项目图片样式 */
+        .card-image {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            background-color: #fafafa;
+        }
+        
+        .card-image svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--light-gray);
+            padding-bottom: 8px;
+        }
+
+        .card-content {
+            margin-top: 15px;
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card-content p {
+            margin-bottom: 0;
+        }
+        
+        /* 隐藏卡片中的职责列表，只在弹窗中显示 */
+        .card-content .card-list {
+            display: none;
+        }
+        
+        /* 弹窗中的职责列表样式 */
+        .project-modal ul.card-list {
+            display: block;
+            margin-top: 10px;
+        }
+        
+        /* 提示语样式 */
+        .show-details {
+            text-align: center;
+            margin-top: 15px;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: color 0.3s;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .show-details:hover {
+            color: var(--primary-color-hover);
+        }
+
+        .card-summary {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .modal-backdrop.show {
+            display: block;
+        }
+
+        .project-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 90%;
+        }
+
+        .project-modal.show {
+            display: block;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .modal-date {
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .modal-image svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-summary {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .modal-responsibilities {
+            margin-top: 20px;
+        }
+
+        .modal-responsibilities h4 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .modal-responsibilities ul {
+            padding-left: 20px;
+        }
+
+        .modal-responsibilities li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #777;
+            background: none;
+            border: none;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .skill-category {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .skill-category h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .skill-list li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .education {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+        
+        .education-content {
+            text-align: center;
+        }
+        
+        .education h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .education p {
+            margin-bottom: 5px;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+                right: auto;
+            }
+            
+            .right {
+                left: 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1>黄十一</h1>
+            <p class="subtitle">项目经理</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>1234-123-1234</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>123456789@163.com</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container nav-container">
+            <a href="#about"><i class="fas fa-user"></i> 关于我</a>
+            <a href="#work-experience"><i class="fas fa-briefcase"></i> 工作经历</a>
+            <a href="#projects"><i class="fas fa-project-diagram"></i> 项目经历</a>
+            <a href="#education"><i class="fas fa-graduation-cap"></i> 教育背景</a>
+            <a href="#skills"><i class="fas fa-tools"></i> 专业技能</a>
+            <a href="#contact"><i class="fas fa-address-card"></i> 联系方式</a>
+        </div>
+    </nav>
+    
+    <section id="about">
+        <div class="container">
+            <h2>关于我</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px;">
+                <!-- 左侧图片 -->
+                <div style="flex: 1; min-width: 250px; max-width: 350px;">
+                    <div style="width: 100%; aspect-ratio: 1/1; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary-color); box-shadow: var(--shadow);">
+                        <img src="制作职业介绍图片.png" alt="个人照片" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+                
+                <!-- 右侧文字 -->
+                <div style="flex: 2; min-width: 300px;">
+                    <!-- 个人标签 -->
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">8年项目管理</span>
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">多项目并行</span>
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">跨部门协作</span>
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">SaaS/技术中台</span>
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">AI搜索</span>
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">数据治理</span>
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">流程规范建设</span>
+                        <span style="background-color: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9rem;">研发效能度量</span>
+                    </div>
+                    
+                    <!-- 优化后的文字排版 -->
+                    <div style="text-align: left; line-height: 1.8;">
+                        <p style="margin-bottom: 15px; font-size: 1.05rem;">我是一名拥有8年研发项目管理经验的专业人士，擅长多项目并行管理及跨部门协作，曾负责团队规模超过百人的大型项目。</p>
+                        <p style="margin-bottom: 15px; font-size: 1.05rem;">在职业生涯中，我深度参与了SaaS、技术中台、AI搜索、数据治理等多个领域的项目，曾主导网易部门级流程规范建设和研发效能度量体系搭建。</p>
+                        <p style="margin-bottom: 15px; font-size: 1.05rem;">在金山办公期间，我负责SRE业务的项目管理引入及建设，成功推动多项关键业务落地，并获得二级部门优秀员工奖。</p>
+                        <p style="font-size: 1.05rem;">持有ACP证书，具备敏捷实践经验，熟练使用Excel进行数据分析，同时拥有产品经理背景，具备产品设计基础技能。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="education">
+        <div class="container">
+            <h2>教育背景</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px;">
+                <!-- 左侧文字 -->
+                <div style="flex: 2; min-width: 300px; text-align: left;">
+                    <div style="border: 1px solid #ddd; border-radius: 10px; padding: 25px; box-shadow: var(--shadow);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h3 style="font-size: 1.5rem; color: var(--primary-color); margin: 0;">华南师范大学</h3>
+                            <span style="background-color: var(--secondary-color); color: white; padding: 5px 12px; border-radius: 15px; font-size: 0.9rem;">2012.9 - 2016.6</span>
+                        </div>
+                        <div style="margin-bottom: 10px; font-size: 1.1rem;">管理科学专业 | 本科</div>
+                        <div style="margin-bottom: 15px; font-size: 1.1rem; font-weight: bold; color: var(--primary-color);">GPA: 3.76（专业前10%）</div>
+                        <div style="line-height: 1.8; font-size: 1.05rem;">
+                            <p>主修课程：管理信息系统、项目管理、数据分析、统计学、运筹学</p>
+                            <p>在校期间积极参与学生会活动，担任班级学习委员，获得校级优秀学生干部称号。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧图片 -->
+                <div style="flex: 1; min-width: 250px; max-width: 350px;">
+                    <div style="width: 100%; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; border: 5px solid var(--primary-color); box-shadow: var(--shadow);">
+                        <img src="制作毕业照.png" alt="毕业照片" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="work-experience">
+        <div class="container">
+            <h2>工作经历</h2>
+            <div class="timeline">
+                <!-- 珠海金山办公软件有限公司 -->
+                <div class="timeline-item right" data-date="2021.9 - 至今">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">珠海金山办公软件有限公司</h3>
+                        <h4 class="timeline-subtitle">项目经理</h4>
+                        <p class="timeline-date">2021.9 - 至今</p>
+                        
+                        <!-- 核心职责 -->
+                        <div class="timeline-short">
+                            <ul class="timeline-list">
+                                <li>负责公司/事业部级项目管理，推动WPS 365重点版本、WPS AI产品等交付</li>
+                                <li>管理云平台kpi专项及SRE业务，建设流程规范，累计达成5项年度kpi</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 详细内容 -->
+                        <div class="timeline-details">
+                            <ul class="timeline-list">
+                                <li>负责公司/事业部级项目管理，包括组建虚拟项目组，组织制定里程碑规划，建立跨部门协作机制，管理计划进度，推进WPS 365重点版本、WPS AI产品等交付。</li>
+                                <li>负责云平台kpi专项及SRE业务项目管理，包括大项目管理，建设流程规范，协助负责人制定目标，推进计划落地，累计达成5项年度kpi，试点企业客户SLA达99.99%。</li>
+                                <li>推进工具支持流程自动化及效能度量，沉淀方法经验并被其他团队复用。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 深圳市德科信息技术有限公司广州分公司 -->
+                <div class="timeline-item left" data-date="2018.5 - 2021.9">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">深圳市德科信息技术有限公司广州分公司</h3>
+                        <h4 class="timeline-subtitle">项目经理</h4>
+                        <p class="timeline-date">2018.5 - 2021.9</p>
+                        
+                        <!-- 核心职责 -->
+                        <div class="timeline-short">
+                            <ul class="timeline-list">
+                                <li>负责网易集团4类产品线项目集管理，周计划完成率75%以上</li>
+                                <li>参与部门级流程规范建设，用户差评率减少70%，协作满意度提升15%</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 详细内容 -->
+                        <div class="timeline-details">
+                            <ul class="timeline-list">
+                                <li>负责网易集团运维与基础架构部-质效工具、网络加速、云原生服务、运维流程自动化4类产品线的项目集管理及跨部门协作项目管理，包括研发计划管理、风险问题管理、进度汇报、复盘改进及团队协调，周计划完成率平均在75%以上（高于部门同规模团队均值）。</li>
+                                <li>负责项目流程规范建设，参与部门级/跨组织流程规范建设，制定/优化OKR管理、需求管理、变更管理、质量管理、协作准入准出等流程规范并落地推广，流程试点项目，用户差评率年间减少70%，各角色协作问题出现频率指数平均降低25%，协作满意度平均提升15%。</li>
+                                <li>参与部门研发效能数据体系建设，主导需求交付度量指标建立、数据分析及应用，定期输出项目质效报告辅助团队改进，如：周任务交付率在一个季度内从55%提升至78%，获得业务负责人好评。</li>
+                                <li>兼任流程平台的产品经理，参与质效工具的产品调研，通过数据分析驱动产品改进。</li>
+                                <li>参与PMO项目管理知识库建设，分享最佳实践。负责项目助理学习计划策划及落地，首期活动人均满意度4.67分（5分代表非常满意）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 广州优盟电子商务有限公司 -->
+                <div class="timeline-item right" data-date="2016.1 - 2018.5">
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">广州优盟电子商务有限公司</h3>
+                        <h4 class="timeline-subtitle">项目经理</h4>
+                        <p class="timeline-date">2016.1 - 2018.5</p>
+                        
+                        <!-- 核心职责 -->
+                        <div class="timeline-short">
+                            <ul class="timeline-list">
+                                <li>负责5个银行APP及8大品牌营销项目，按期交付率94%</li>
+                                <li>负责业务流程优化，提升跨部门合作效率与项目营收</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 详细内容 -->
+                        <div class="timeline-details">
+                            <p>优盟是广州优识资讯系统有限公司的子公司，优识曾为47家世界500强企业和412家行业领先企业提供营销咨询服务，现专注于移动域营销，为金融、快消等行业客户提供专业化的会员运营服务。</p>
+                            <ul class="timeline-list">
+                                <li>负责活动类项目管理，包括客户对接、方案设计、研发计划制定和交付跟踪、运营推广、结案汇报，累计负责5个银行APP、微信平台用户运营及8大品牌营销项目，按期交付率达94%，实现平台用户转化、活跃、留存、品牌推广等目标，如，所负责的平台购物类活动订单转化率达10%～18%。</li>
+                                <li>负责业务流程优化，从数据分析、客诉处理、调研中建立和改进流程，提升跨部门合作效率与项目营收。</li>
+                                <li>协助开拓新客户，总结合作案例，转化为标准化产品，提升商务对接及活动上线效率。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="projects">
+        <div class="container">
+            <h2>项目经历</h2>
+            
+            <!-- 金山办公项目经历 -->
+            <div class="company-project-section">
+                <h3 class="company-title">金山办公 (2021.1 - 2024.1)</h3>
+                <div class="card-container card-container-row">
+                    <div class="card">
+                        <h4 class="card-title">云搜索-搜索平台、AI知识库</h4>
+                        <p class="timeline-date">2022.9 - 2024.1 | 项目经理</p>
+                        <!-- AI大模型相关图片 -->
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 大脑图形 -->
+                                <ellipse cx="100" cy="70" rx="60" ry="80" fill="#f6ffed" stroke="#52c41a" stroke-width="3"/>
+                                <ellipse cx="100" cy="70" rx="50" ry="70" fill="#ffffff"/>
+                                
+                                <!-- 大模型概念 -->
+                                <text x="100" y="50" text-anchor="middle" fill="#1890ff" font-size="14" font-weight="bold">AI大模型</text>
+                                
+                                <!-- 神经网络层 -->
+                                <!-- 输入层 -->
+                                <rect x="50" y="80" width="15" height="50" rx="3" fill="#e6f7ff" stroke="#1890ff" stroke-width="2"/>
+                                <text x="57.5" y="100" text-anchor="middle" fill="#1890ff" font-size="8" transform="rotate(-90,57.5,105)">输入层</text>
+                                
+                                <!-- 隐藏层1 -->
+                                <rect x="80" y="70" width="15" height="70" rx="3" fill="#fff7e6" stroke="#fa8c16" stroke-width="2"/>
+                                <text x="87.5" y="105" text-anchor="middle" fill="#fa8c16" font-size="8" transform="rotate(-90,87.5,105)">隐藏层1</text>
+                                
+                                <!-- 隐藏层2 -->
+                                <rect x="110" y="60" width="15" height="90" rx="3" fill="#fff7e6" stroke="#fa8c16" stroke-width="2"/>
+                                <text x="117.5" y="105" text-anchor="middle" fill="#fa8c16" font-size="8" transform="rotate(-90,117.5,105)">隐藏层2</text>
+                                
+                                <!-- 输出层 -->
+                                <rect x="140" y="80" width="15" height="50" rx="3" fill="#fff1f0" stroke="#ff4d4f" stroke-width="2"/>
+                                <text x="147.5" y="100" text-anchor="middle" fill="#ff4d4f" font-size="8" transform="rotate(-90,147.5,105)">输出层</text>
+                                
+                                <!-- 连接线 -->
+                                <path d="M65 90 Q75 80 80 90" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                <path d="M65 105 Q75 105 80 105" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                <path d="M65 120 Q75 130 80 120" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                
+                                <path d="M95 90 Q105 80 110 90" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                <path d="M95 105 Q105 105 110 105" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                <path d="M95 120 Q105 130 110 120" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                
+                                <path d="M125 90 Q135 80 140 90" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                <path d="M125 105 Q135 105 140 105" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                <path d="M125 120 Q135 130 140 120" fill="none" stroke="#d9d9d9" stroke-width="1" stroke-dasharray="2"/>
+                                
+                                <!-- 数据流 -->
+                                <path d="M40 70 Q80 40 120 40 Q160 40 170 70" fill="none" stroke="#1890ff" stroke-width="2"/>
+                                <circle cx="40" cy="70" r="5" fill="#1890ff"/>
+                                <text x="30" y="75" fill="#1890ff" font-size="10">数据</text>
+                                <circle cx="170" cy="70" r="5" fill="#52c41a"/>
+                                <text x="185" y="75" fill="#52c41a" font-size="10">智能</text>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <p>该项目承接公司WPS365及AI战略，旨在优化搜索策略及流程，提升用户体验及运营效率，同时融合AI能力打造企业智能知识库。该项目团队20人，涉及跨部门、异地办公团队协作。</p>
+                            <ul class="card-list">
+                                <li>跨部门协作：推动工程与算法团队合作，上线NLP分词召回+AI排序的策略组合，提升搜索MRR约6.2%，上线闭环搜索能力平台，为运营提供5项搜索干预能力</li>
+                                <li>敏捷管理：组建特性团队，通过探测、最小原型、持续迭代、优化流程减少外部依赖等方法，在3个月内完成AI知识库alpha版，开放内部体验，目前已开放企业客户试用</li>
+                                <li>风险管理：在组织架构调整、人力不足、方案不确定性大的情况下，通过专家参与、设计与研发并行、协调人力等方式，保障快速迭代及验证</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 class="card-title">混合云存储</h4>
+                        <p class="timeline-date">2023.5 - 2023.7 | 项目经理</p>
+                        <!-- 混合云存储相关图片 -->
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 公共云 -->
+                                <rect x="20" y="30" width="80" height="100" rx="5" fill="#e6f7ff" stroke="#91d5ff" stroke-width="2"/>
+                                <text x="60" y="55" text-anchor="middle" fill="#1890ff" font-size="12">公共云</text>
+                                <rect x="30" y="70" width="25" height="20" rx="2" fill="#fff1f0" stroke="#ffccc7"/>
+                                <rect x="75" y="70" width="25" height="20" rx="2" fill="#fff1f0" stroke="#ffccc7"/>
+                                <rect x="30" y="100" width="25" height="20" rx="2" fill="#fff1f0" stroke="#ffccc7"/>
+                                <rect x="75" y="100" width="25" height="20" rx="2" fill="#fff1f0" stroke="#ffccc7"/>
+                                
+                                <!-- 私有云 -->
+                                <rect x="120" y="30" width="60" height="100" rx="5" fill="#f6ffed" stroke="#b7eb8f" stroke-width="2"/>
+                                <text x="150" y="55" text-anchor="middle" fill="#52c41a" font-size="12">私有云</text>
+                                <rect x="130" y="70" width="20" height="15" rx="2" fill="#fff7e6" stroke="#ffe7ba"/>
+                                <rect x="160" y="70" width="20" height="15" rx="2" fill="#fff7e6" stroke="#ffe7ba"/>
+                                <rect x="130" y="90" width="20" height="15" rx="2" fill="#fff7e6" stroke="#ffe7ba"/>
+                                <rect x="160" y="90" width="20" height="15" rx="2" fill="#fff7e6" stroke="#ffe7ba"/>
+                                <rect x="130" y="110" width="20" height="15" rx="2" fill="#fff7e6" stroke="#ffe7ba"/>
+                                <rect x="160" y="110" width="20" height="15" rx="2" fill="#fff7e6" stroke="#ffe7ba"/>
+                                
+                                <!-- 连接线 -->
+                                <path d="M100 80 Q110 60 120 80" stroke="#1890ff" stroke-width="2" stroke-dasharray="4" fill="none"/>
+                                <path d="M100 100 Q110 110 120 100" stroke="#1890ff" stroke-width="2" stroke-dasharray="4" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <p>该项目承接公司WPS 365战略，旨在支持企业文件专属存储，保障数据存储安全合规，同时也能直接使用公网产品。该项目团队人数70+，涉及全司30+业务协作。</p>
+                            <ul class="card-list">
+                                <li>跨部门协作：作为主PM，组织项目启动会，在公司多项重点项目并行背景下，推动30+业务对齐目标，在3个月内完成功能发布，交付客户试用</li>
+                                <li>质量管理：识别测试盲区，组织输出端到端测试方案，推进中台服务端与业务层客户端联合测试，保障存储策略验证完整性及准确性</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 class="card-title">云平台SRE</h4>
+                        <p class="timeline-date">2021.9 - 2023.12 | 项目经理</p>
+                        <!-- 体系工程师团队协作相关图片 -->
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 团队成员1 -->
+                                <circle cx="50" cy="50" r="20" fill="#e6f7ff" stroke="#1890ff" stroke-width="2"/>
+                                <path d="M50 70 L50 100 L40 120 L50 115 L60 120 L50 100 Z" fill="#e6f7ff" stroke="#1890ff" stroke-width="2"/>
+                                <text x="50" y="55" text-anchor="middle" fill="#1890ff" font-size="12">架构</text>
+                                
+                                <!-- 团队成员2 -->
+                                <circle cx="100" cy="50" r="20" fill="#f6ffed" stroke="#52c41a" stroke-width="2"/>
+                                <path d="M100 70 L100 100 L90 120 L100 115 L110 120 L100 100 Z" fill="#f6ffed" stroke="#52c41a" stroke-width="2"/>
+                                <text x="100" y="55" text-anchor="middle" fill="#52c41a" font-size="12">运维</text>
+                                
+                                <!-- 团队成员3 -->
+                                <circle cx="150" cy="50" r="20" fill="#fff7e6" stroke="#fa8c16" stroke-width="2"/>
+                                <path d="M150 70 L150 100 L140 120 L150 115 L160 120 L150 100 Z" fill="#fff7e6" stroke="#fa8c16" stroke-width="2"/>
+                                <text x="150" y="55" text-anchor="middle" fill="#fa8c16" font-size="12">开发</text>
+                                
+                                <!-- 协作连接线 -->
+                                <path d="M70 50 Q85 30 90 50" fill="none" stroke="#91d5ff" stroke-width="2" stroke-dasharray="3"/>
+                                <path d="M110 50 Q125 30 130 50" fill="none" stroke="#91d5ff" stroke-width="2" stroke-dasharray="3"/>
+                                
+                                <!-- 共享系统架构图 -->
+                                <rect x="30" y="125" width="140" height="20" rx="3" fill="#fff1f0" stroke="#ff4d4f" stroke-width="2"/>
+                                <text x="100" y="140" text-anchor="middle" fill="#ff4d4f" font-size="12">SRE协作平台</text>
+                                
+                                <!-- 数据流 -->
+                                <path d="M50 70 L50 125" fill="none" stroke="#1890ff" stroke-width="1.5"/>
+                                <path d="M100 70 L100 125" fill="none" stroke="#52c41a" stroke-width="1.5"/>
+                                <path d="M150 70 L150 125" fill="none" stroke="#fa8c16" stroke-width="1.5"/>
+                                
+                                <!-- 协作图标 -->
+                                <circle cx="100" cy="80" r="30" fill="rgba(255,255,255,0.7)" stroke="#d9d9d9" stroke-width="1"/>
+                                <text x="100" y="85" text-anchor="middle" fill="#595959" font-size="14" font-weight="bold">协作</text>
+                                
+                                <!-- 系统组件 -->
+                                <rect x="40" y="95" width="15" height="15" rx="2" fill="#f0f2f5" stroke="#d9d9d9"/>
+                                <rect x="65" y="95" width="15" height="15" rx="2" fill="#f0f2f5" stroke="#d9d9d9"/>
+                                <rect x="90" y="95" width="15" height="15" rx="2" fill="#f0f2f5" stroke="#d9d9d9"/>
+                                <rect x="115" y="95" width="15" height="15" rx="2" fill="#f0f2f5" stroke="#d9d9d9"/>
+                                <rect x="140" y="95" width="15" height="15" rx="2" fill="#f0f2f5" stroke="#d9d9d9"/>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <p>该项目集由IDC运维、业务运维、云原生应用、数据所研发、基础应用研发等子项目组成，旨在建设高效可靠的内部云服务系统、保障云服务稳定性，该项目团队26人。</p>
+                            <ul class="card-list">
+                                <li>目标规划：参与季度OKR制定，在运维自动化和产品运营方向提出建议并被采纳落地</li>
+                                <li>效能建设：从0-1搭建研发迭代管理流程、运维-研发需求协作流程，解决因职能竖井、信息分散产生的协作障碍，迭代平均完成率70%，运维自动化需求交付提升约3倍，并通过数据分析改进测试、前端环节卡点；试点模块接口人责任制、揣测演示、API文档规范化，实现依赖方需求无返工、测试周期缩短50%</li>
+                                <li>稳定性建设：推动业务线SLO管理系统的启动和落地，半年内完成关键模块上线并推广至3大核心云服务，提升排障效率；作为企业稳定性专项PM，推进全司核心云服务完成企业重保集群、专属域名、专属KLB搭建及放量，组织故障演练，实现季度试点企业客户SLA达99.99%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 德科信息项目经历 -->
+            <div class="company-project-section">
+                <h3 class="company-title">德科信息 (2018.5 - 2021.1)</h3>
+                <div class="card-container">
+                    <div class="card">
+                        <h4 class="card-title">质量与效率提升计划</h4>
+                        <p class="timeline-date">2018.5 - 2020.5 | 项目经理</p>
+                        <!-- 质量与效率提升相关图片 -->
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 质量图表 -->
+                                <path d="M40,120 L60,110 L80,90 L100,80 L120,70 L140,50 L160,40" fill="none" stroke="#52c41a" stroke-width="2"/>
+                                <circle cx="40" cy="120" r="4" fill="#52c41a"/>
+                                <circle cx="60" cy="110" r="4" fill="#52c41a"/>
+                                <circle cx="80" cy="90" r="4" fill="#52c41a"/>
+                                <circle cx="100" cy="80" r="4" fill="#52c41a"/>
+                                <circle cx="120" cy="70" r="4" fill="#52c41a"/>
+                                <circle cx="140" cy="50" r="4" fill="#52c41a"/>
+                                <circle cx="160" cy="40" r="4" fill="#52c41a"/>
+                                
+                                <!-- 目标线 -->
+                                <line x1="40" y1="30" x2="160" y2="30" stroke="#ff4d4f" stroke-width="2" stroke-dasharray="4"/>
+                                <text x="180" y="35" fill="#ff4d4f" font-size="10">目标</text>
+                                
+                                <!-- 坐标轴 -->
+                                <line x1="40" y1="30" x2="40" y2="120" stroke="#d9d9d9" stroke-width="1"/>
+                                <line x1="40" y1="120" x2="160" y2="120" stroke="#d9d9d9" stroke-width="1"/>
+                                
+                                <!-- 仪表盘 -->
+                                <circle cx="100" cy="60" r="20" fill="#fff7e6" stroke="#fa8c16" stroke-width="2"/>
+                                <line x1="100" y1="60" x2="115" y2="68" stroke="#fa8c16" stroke-width="2"/>
+                                <text x="100" y="65" text-anchor="middle" fill="#fa8c16" font-size="8">效率</text>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <p>该项目集由项目管理系统、故障管理系统、流程管理系统、聊天机器人等子项目组成，其目标是打造促进运维效率与质量提升的工具集，并通过采集数据挖掘团队优化点。项目团队共12人。</p>
+                            <ul class="card-list">
+                                <li>敏捷管理：配合部门推行OKR管理方式，启动OKR管理工具的研发，运用敏捷方法，在2个月内完成最小产品交付，目前已成为二级部门的OKR管理工具。</li>
+                                <li>流程建设：探索并落地质量管理流程规范，将月均内网bug率降低30%；参与二级部门变更管理流程建设，组织一级变更评审11起，成功率100%；协同策划某主程迭代需求管理流程，运行半年后团队协作满意度提升，推广至三级部门各产品线；学习并实践复盘框架，主导组织专题复盘会近10场。</li>
+                                <li>产品运营：在策划人力不足期间，兼任流程管理系统策划，按期交付业务流程迭代、系统迁移等跨团队协作需求。独立运营期刊，邀稿数量100+，发刊6期。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4 class="card-title">资源利用率体系建设</h4>
+                        <p class="timeline-date">2021.1 - 2021.9 | 项目经理</p>
+                        <!-- 资源利用率相关图片 -->
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 资源利用率图表 -->
+                                <rect x="40" y="40" width="20" height="80" rx="2" fill="#e6f7ff" stroke="#91d5ff" stroke-width="1"/>
+                                <rect x="40" y="80" width="20" height="40" rx="2" fill="#91d5ff"/>
+                                
+                                <rect x="80" y="40" width="20" height="80" rx="2" fill="#e6f7ff" stroke="#91d5ff" stroke-width="1"/>
+                                <rect x="80" y="60" width="20" height="60" rx="2" fill="#91d5ff"/>
+                                
+                                <rect x="120" y="40" width="20" height="80" rx="2" fill="#e6f7ff" stroke="#91d5ff" stroke-width="1"/>
+                                <rect x="120" y="50" width="20" height="70" rx="2" fill="#91d5ff"/>
+                                
+                                <rect x="160" y="40" width="20" height="80" rx="2" fill="#e6f7ff" stroke="#91d5ff" stroke-width="1"/>
+                                <rect x="160" y="70" width="20" height="50" rx="2" fill="#91d5ff"/>
+                                
+                                <!-- 优化箭头 -->
+                                <path d="M80,10 L120,10 L115,15 L120,10 L115,5" fill="none" stroke="#52c41a" stroke-width="2"/>
+                                <text x="100" y="25" text-anchor="middle" fill="#52c41a" font-size="12">利用率优化</text>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <p>该项目为二级部门年度目标之一，旨在对基础设施资源进行量化管理，持续支持和推进优化落地，提升资源ROI。该项目团队20人，涉及5个三级部门、异地办公团队协作。</p>
+                            <ul class="card-list">
+                                <li>跨部门协作：作为主PM，组织项目启动会，输出项目章程，建立以接口人为沟通枢纽的协作机制</li>
+                                <li>数据治理：推动数据需求模板、数据有效性标准建立，解决数据供给返工问题；推动数据质量核查看板及监控指标建立，组织数据源采集、监控指标升级协作，提升数据质量，有效支撑资源优化落地，如私有云集群cpu使用率提升4%，月均优化成本达数十万</li>
+                                <li>需求管理：落地数据分析团队和数据平台团队需求协作流程，提升需求交付效率及满意度</li>
+                                <li>目标管理：落地OKR双周层级审核机制，推进进度及风险问题解决，一季度OKR完成率90%，二季度OKR完成率76%，项目获评一级部门范围内优秀项目奖</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 广州优盟电子商务项目经历 -->
+            <div class="company-project-section">
+                <h3 class="company-title">广州优盟电子商务 (2016.1 - 2018.5)</h3>
+                <div class="card-container">
+                    <div class="card">
+                        <h4 class="card-title">招行APP & 知名品牌合作推广</h4>
+                        <p class="timeline-date">2016.1 - 2017.5 | 项目经理</p>
+                        <!-- 移动应用与品牌合作相关图片 -->
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 手机 -->
+                                <rect x="60" y="30" width="30" height="70" rx="5" fill="#f5f5f5" stroke="#d9d9d9" stroke-width="2"/>
+                                <rect x="70" y="90" width="10" height="5" rx="2" fill="#d9d9d9"/>
+                                <rect x="65" y="35" width="20" height="55" rx="1" fill="#fff" stroke="#d9d9d9"/>
+                                <path d="M70,45 L80,45 L80,50 L70,50 Z" fill="#ffccc7"/>
+                                <line x1="70" y1="55" x2="80" y2="55" stroke="#d9d9d9"/>
+                                <line x1="70" y1="60" x2="80" y2="60" stroke="#d9d9d9"/>
+                                
+                                <!-- 品牌标识 -->
+                                <circle cx="130" cy="60" r="15" fill="#fff2e8" stroke="#fa8c16" stroke-width="2"/>
+                                <circle cx="130" cy="60" r="10" fill="#fa8c16"/>
+                                
+                                <circle cx="160" cy="60" r="15" fill="#fff1f0" stroke="#ff4d4f" stroke-width="2"/>
+                                <circle cx="160" cy="60" r="10" fill="#ff4d4f"/>
+                                
+                                <!-- 连接箭头 -->
+                                <path d="M90,60 Q110,60 115,60" fill="none" stroke="#52c41a" stroke-width="2" stroke-dasharray="4"/>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <p>雅漾、欧莱雅、雀巢等品牌在招行APP进行产品推广。</p>
+                            <ul class="card-list">
+                                <li>负责需求沟通，计划制定，设计、开发及推广跟进，实现O2O，拼团，试用等活动形式，通过数据跟踪、用户调研、案例总结，优化活动体验，提升产品销量。</li>
+                                <li>形成标准活动产品并在其他项目中应用；实现O2O系列活动线下参与率连续3期保持5%以上增长，客诉率降低，试用系列活动万份新品上线3天售罄，拼团系列活动日均下单用户量近3000等。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="skills">
+        <div class="container">
+            <h2>专业技能</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>项目管理能力</h3>
+                    <ul class="skill-list">
+                        <li>8年研发项目管理经验</li>
+                        <li>多项目并行及跨部门协作实践</li>
+                        <li>擅长敏捷项目管理、OKR管理</li>
+                        <li>精通流程优化与效能提升</li>
+                        <li>具备风险识别与解决能力</li>
+                        <li>持有ACP证书(7A)</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>业务领域</h3>
+                    <ul class="skill-list">
+                        <li>SaaS产品项目管理</li>
+                        <li>技术中台建设</li>
+                        <li>AI搜索项目</li>
+                        <li>数据治理</li>
+                        <li>运维与基础架构</li>
+                        <li>SRE业务</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>工具与方法</h3>
+                    <ul class="skill-list">
+                        <li>Excel数据分析</li>
+                        <li>流程自动化</li>
+                        <li>效能度量</li>
+                        <li>项目管理系统</li>
+                        <li>故障管理系统</li>
+                        <li>产品设计基础</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>语言能力</h3>
+                    <ul class="skill-list">
+                        <li>英语：CET6 (525分)</li>
+                        <li>BEC中级</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <div class="container">
+            <h2>联系方式</h2>
+            <div class="contact-info" style="justify-content: center; margin-top: 20px;">
+                <div class="contact-item" style="font-size: 1.1rem;">
+                    <i class="fas fa-phone" style="font-size: 1.2rem;"></i>
+                    <span>1234-123-1234</span>
+                </div>
+                <div class="contact-item" style="font-size: 1.1rem;">
+                    <i class="fas fa-envelope" style="font-size: 1.2rem;"></i>
+                    <span>123456789@163.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>黄十一 - 项目经理</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                <p>&copy; 2024 个人简历网站. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = 'var(--shadow)';
+            }
+        });
+        
+        // 项目卡片悬停效果增强
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseover', function() {
+                this.style.transform = 'translateY(-8px)';
+                this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.1)';
+            });
+            
+            card.addEventListener('mouseout', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.1)';
+            });
+        });
+
+        // 创建弹窗背景
+        const backdrop = document.createElement('div');
+        backdrop.className = 'modal-backdrop';
+        document.body.appendChild(backdrop);
+
+        // 为每个项目卡片添加点击弹出完整信息的功能
+        document.querySelectorAll('.card').forEach(card => {
+            // 创建弹窗元素
+            const modal = document.createElement('div');
+            modal.className = 'project-modal';
+            document.body.appendChild(modal);
+            
+            // 添加关闭按钮
+            const closeButton = document.createElement('button');
+            closeButton.className = 'close-modal';
+            closeButton.innerHTML = '&times;';
+            modal.appendChild(closeButton);
+            
+            // 在卡片最底部添加提示语
+            const showDetails = document.createElement('div');
+            showDetails.className = 'show-details';
+            showDetails.textContent = '点击查看项目职责';
+            card.appendChild(showDetails);
+            
+            // 添加点击事件 - 点击整个卡片弹出弹窗
+            card.addEventListener('click', () => {
+                // 克隆并填充弹窗内容
+                const cardTitle = card.querySelector('.card-title')?.textContent || '';
+                const timelineDate = card.querySelector('.timeline-date')?.textContent || '';
+                const cardImage = card.querySelector('.card-image')?.innerHTML || '';
+                const cardSummary = card.querySelector('.card-content p')?.textContent || '';
+                const cardList = card.querySelector('.card-list')?.innerHTML || '';
+                
+                // 构建弹窗HTML
+                modal.innerHTML = `
+                    <button class="close-modal">&times;</button>
+                    <div class="modal-header">
+                        <div>
+                            <h3 class="modal-title">${cardTitle}</h3>
+                            <p class="modal-date">${timelineDate}</p>
+                        </div>
+                    </div>
+                    <div class="modal-image">${cardImage}</div>
+                    <div class="modal-summary">${cardSummary}</div>
+                    <div class="modal-responsibilities">
+                        <h4>项目职责：</h4>
+                        <ul>${cardList}</ul>
+                    </div>
+                `;
+                
+                // 显示弹窗和背景
+                modal.classList.add('show');
+                backdrop.classList.add('show');
+                
+                // 为新添加的关闭按钮添加事件
+                modal.querySelector('.close-modal').addEventListener('click', () => {
+                    modal.classList.remove('show');
+                    backdrop.classList.remove('show');
+                });
+            });
+            
+            // 关闭弹窗事件
+            closeButton.addEventListener('click', () => {
+                modal.classList.remove('show');
+                backdrop.classList.remove('show');
+            });
+            
+            // 点击背景关闭弹窗
+            backdrop.addEventListener('click', () => {
+                modal.classList.remove('show');
+                backdrop.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>
